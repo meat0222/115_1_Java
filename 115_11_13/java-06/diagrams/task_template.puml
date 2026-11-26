@@ -1,0 +1,50 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+hide circle
+title D3｜任務關係圖（部分成員）
+
+class MissionLog {
+  + {static} main(args : String[]) : void
+  ~ {static} runMission(script : int[], energy : int, samples : int) : void
+  ~ {static} printReplay(mission : Mission) : void
+  ~ {static} printSummary(scriptLength : int, mission : Mission) : void
+}
+
+class Mission {
+  - rover : Rover
+  - history : ArrayList<MissionStep>
+  - returned : boolean
+  + Mission(rover : Rover)
+  + run(script : int[]) : void
+  + countOk() : int
+  + lowestEnergy() : int
+}
+
+class Rover {
+  - energy : int
+  - samples : int
+  - actionCount : int
+  + isStopped() : boolean
+  + execute(command : int) : String
+}
+
+class MissionStep {
+  - command : int
+  - energy : int
+  - result : String
+  + isSuccessful() : boolean
+}
+
+Mission --> "1" Rover : rover
+Mission --> "0..*" MissionStep : history
+MissionLog ..> Rover : runMission 區域變數 rover
+MissionLog ..> Mission : runMission 區域變數 mission\n與 print 方法參數
+MissionLog ..> MissionStep : printReplay 區域變數 step
+
+note bottom of Mission
+  部分成員圖：省略 getOutcome、getStepCount、
+  getStep、countCommands、countRejected；
+  Rover 省略建構子、getter 與 private 行動方法。
+end note
+@enduml

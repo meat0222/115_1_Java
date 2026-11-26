@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+hide circle
+title 選做｜社團器材借用責任圖
+
+class Club {
+  - members : ArrayList<Member>
+  - equipments : ArrayList<Equipment>
+  - loans : ArrayList<Loan>
+  + lend(member : Member, item : Equipment) : boolean
+  + giveBack(loan : Loan) : boolean
+  + countOpenLoans(member : Member) : int
+  + isLent(item : Equipment) : boolean
+}
+
+class Member {
+  - id : String
+  - name : String
+  + getId() : String
+}
+
+class Equipment {
+  - code : String
+  - name : String
+  + getCode() : String
+}
+
+class Loan {
+  - member : Member
+  - item : Equipment
+  - returned : boolean
+  + getMember() : Member
+  + getItem() : Equipment
+  + isReturned() : boolean
+  ~ markReturned() : void
+}
+
+Club --> "0..*" Member : members
+Club --> "0..*" Equipment : equipments
+Club --> "0..*" Loan : loans（歷史永久保留）
+Loan "0..*" --> "1" Member : member
+Loan "0..*" --> "1" Equipment : item
+
+note bottom of Club
+  lend 拒絕條件（回傳 false，不新增 Loan）：
+  1. isLent(item)：該器材已有未歸還的 Loan
+  2. countOpenLoans(member) >= 2
+  giveBack 只把 returned 設為 true，不刪除 Loan
+end note
+
+note right of Loan
+  「同時最多 2 件未歸還」「同一器材同時只借 1 人」
+  是行為約束，由 Club.lend 檢查；
+  歷史多重性仍是 0..*，不寫成 0..2 或 0..1
+end note
+@enduml
