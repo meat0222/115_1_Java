@@ -297,7 +297,7 @@ F3：選路線 A CargoRover：新增 cargo 狀態與 load 規則，見 DESIGN.md
 - [x] 重編譯，跑 MemberDemo、MissionLog、HeavyRoverTry；script 為預設 {1,1,2}
 - [x] puml 與 SVG 同步
 - [x] [AI] 原文 `fdee402` 與 [fix] 修正 `8206989` 兩個 commit 可比較
-- [x] 已 push 到 origin/main；clone 取回確認程式與 heavy_practice.svg 都在（網頁顯示請本人再看一次）
+- [x] 已 push 到 origin/main；clone 取回確認程式與 heavy_practice.svg 都在，本人到 GitHub 確認 DESIGN.md 的圖顯示正常
 - [x] 另一位置 clone，編譯並跑 HeavyRoverTry 15/15、ai-check 15/15
 
 不提交：out/、.class、jar、.idea/、*.iml、C 段錯誤副本。
