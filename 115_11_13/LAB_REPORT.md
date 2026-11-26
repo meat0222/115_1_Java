@@ -220,8 +220,8 @@ IntelliJ IDEA：本機未安裝 IDEA，未操作，待補。已用 VS Code 終�
 
 - [x] main 預設腳本為 {1,1,2}
 - [x] 改圖後都重新產生 SVG
-- [ ] GitHub Desktop 檢查差異 → commit → push【待填】
-- [ ] 遠端確認 DESIGN.md 的圖顯示正常【待填】
-- [ ] 另一位置 clone，重編譯並跑 MissionLog 與 SampleCaseDemo【待填】
+- [x] commit → push：初版 `bb47154`、完成版 `177871b`，已推送到 origin/main
+- [x] 遠端已有四份 SVG（clone 取回確認檔案在）；網頁上的圖顯示請本人到 GitHub 開 DESIGN.md 再看一次
+- [x] 另一位置 clone，重編譯並跑 MissionLog（6/5/3 任務成功）與 SampleCaseDemo（超量存放=false, 存量=2）
 
 不提交：out/、.class、.idea/、*.iml、PlantUML jar。

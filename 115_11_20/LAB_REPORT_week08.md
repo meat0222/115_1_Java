@@ -326,5 +326,5 @@ F3：課後遷移選路線 A SurveyRover，探索產量 1，見 DESIGN.md 第 3 
 - [x] 正式 src 重新編譯；MemberDemo、MissionLog、HeavyRoverTry、CompareMissions、DrillMissionTry 符合規格
 - [x] README 寫入口、JDK、完成度；puml 與 SVG 同步
 - [x] ai-check 單獨編譯與重測
-- [ ] commit → push；到 GitHub 核對程式、AI 修正與 SVG
-- [ ] 新位置 clone，編譯 java-08/src，執行 CompareMissions
+- [x] commit → push：主線 `8a55251`、[AI] `ebe557a`、[fix] `b99e5a0`；clone 取回確認程式與 dispatch_practice.svg 都在（網頁顯示請本人再看一次）
+- [x] 新位置 clone，編譯 java-08/src，執行 CompareMissions（一般車 6/5/3、重型車 8/6/2 皆任務成功）；ai-check 15/15
