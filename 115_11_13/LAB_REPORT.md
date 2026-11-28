@@ -26,8 +26,8 @@ A–G 必做。先預測再執行；教師示範觀察與本人實測分開。
 
 ### B2–B3 第一張圖
 
-- `diagrams/practice.puml` 補入 `+ getEnergy() : int`、`+ isSuccessful() : boolean`，保留欄位、建構子與省略 note。
-- B3 產圖：jar 位置 `C:\Users\Meat\ClassTools\plantuml.jar`（PlantUML 1.2024.7，由 Claude Code 下載，repo 外不提交）；在 java-06 執行 `cmd /c "java -jar C:\Users\Meat\ClassTools\plantuml.jar -charset UTF-8 -tsvg -pipe < diagrams\practice.puml > diagrams\practice.svg"`，結束碼 0。
+- `MissionCheck/diagrams/practice.puml` 補入 `+ getEnergy() : int`、`+ isSuccessful() : boolean`，保留欄位、建構子與省略 note。
+- B3 產圖：jar 位置 `C:\Users\Meat\ClassTools\plantuml.jar`（PlantUML 1.2024.7，由 Claude Code 下載，repo 外不提交）；在 MissionCheck 資料夾執行 `cmd /c "java -jar C:\Users\Meat\ClassTools\plantuml.jar -charset UTF-8 -tsvg -pipe < diagrams\practice.puml > diagrams\practice.svg"`，結束碼 0。
 - 圖中看見：MissionStep 三個 private 欄位、三參數建構子、`+getEnergy() : int`、`+isSuccessful() : boolean`，note 標明省略 getCommand、getResult；中文顯示正常。第一次產圖即符合，未修改（理由：可見性、參數、回傳型態皆與 MissionStep.java 一致）。
 
 ## C｜關係與多重性
@@ -62,7 +62,7 @@ A、B 的欄位指向同一顆電池；B 第一次失敗是因為它知道的電
 
 ### D1 Rover
 
-RoverDemo 預測與實際（`javac -encoding UTF-8 -d out src/Rover.java src/RoverDemo.java`）：
+RoverDemo 預測與實際（RoverCheck 資料夾，`javac -encoding UTF-8 -d out src/*.java`）：
 
 | 操作 | 預測 | 實際 |
 |---|---|---|
@@ -70,7 +70,7 @@ RoverDemo 預測與實際（`javac -encoding UTF-8 -d out src/Rover.java src/Rov
 | 初始 0/0 直接充電 | 任務已停止/0 | 任務已停止/0 |
 | 初始 20/5 直接探索 | 任務已停止/20 | 任務已停止/20 |
 
-四類別責任表見 [java-06/DESIGN.md](java-06/DESIGN.md) 第 2 節。
+四類別責任表見 [DESIGN.md](DESIGN.md) 第 2 節。
 
 IntelliJ IDEA：本機未安裝 IDEA，未操作，待補。已用 VS Code 終端機（CLI）編譯並執行 MissionLog，但 CLI 成功不代表 IDE 成功。
 
@@ -179,11 +179,11 @@ IntelliJ IDEA：本機未安裝 IDEA，未操作，待補。已用 VS Code 終�
 
 ### D3 任務關係圖
 
-`diagrams/task_template.puml` 已補 Mission 三欄位、run／countOk／lowestEnergy、兩條關聯（Rover 端 1、MissionStep 端 0..*）與 MissionLog 三條相依；證據表見 DESIGN.md 第 3 節。已用同一方式產生 `task_template.svg`，結束碼 0，圖中五條線、兩個多重性與標籤皆出現。
+`MissionCheck/diagrams/task_template.puml` 已補 Mission 三欄位、run／countOk／lowestEnergy、兩條關聯（Rover 端 1、MissionStep 端 0..*）與 MissionLog 三條相依；證據表見 DESIGN.md 第 3 節。已用同一方式產生 `task_template.svg`，結束碼 0，圖中五條線、兩個多重性與標籤皆出現。
 
 ## E｜SampleCase 設計與 AI 審查
 
-- E1 初版：`diagrams/samplecase_initial.puml`；需求對照見 DESIGN.md 第 4 節。預測：容量 3，存 2 再存 2 → false、存量 2。初版已單獨 commit：`bb47154`（Week06 E1 SampleCase 人工初版設計），之後才提交 E2 問題表與其餘檔案。
+- E1 初版：`SampleCaseDesign/diagrams/samplecase_initial.puml`；需求對照見 DESIGN.md 第 4 節。預測：容量 3，存 2 再存 2 → false、存量 2。初版已單獨 commit：`bb47154`（Week06 E1 SampleCase 人工初版設計），之後才提交 E2 問題表與其餘檔案。
 - E2 問題表（五項）：見 DESIGN.md 第 5 節。
 - E3 超量反例（副本暫刪 `|| amount > getFreeSpace()`，保留 `amount <= 0`）：
 
@@ -214,7 +214,7 @@ IntelliJ IDEA：本機未安裝 IDEA，未操作，待補。已用 VS Code 終�
 
 ## 選做｜社團器材借用
 
-已畫 `diagrams/club_loan.puml`（並產生 SVG），責任表與「借、還、再借」多重性說明見 DESIGN.md 第 7 節。只畫圖，不寫 Java。
+已畫 `SampleCaseDesign/diagrams/club_loan.puml`（並產生 SVG），責任表與「借、還、再借」多重性說明見 DESIGN.md 第 7 節。只畫圖，不寫 Java。
 
 ## G｜繳交與保存
 

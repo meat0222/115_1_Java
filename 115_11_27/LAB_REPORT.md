@@ -1,6 +1,6 @@
 # 第八週學生實作：覆寫與多型基礎
 
-姓名：陳家柔　學號：A110223043　實際上課日期：11/20　實際 JDK：java 1.8.0_302、javac 1.8.0_302（Temurin）
+姓名：陳家柔　學號：A110223043　實際上課日期：11/27　實際 JDK：java 1.8.0_302、javac 1.8.0_302（Temurin）
 
 A–G 必做。先預測再執行；教師示範觀察與本人實測分開。
 
@@ -177,7 +177,7 @@ HeavyRoverTry 完整輸出（15 行全相符）：
 
 重型車第二次探索後已 6 份，Mission 下一輪先查停止，不讀掃描，所以指令次數、最低能源、電量都不同。
 
-### D5 邊界案例與本人反例（experiments/EdgeCaseTry.java）
+### D5 邊界案例與本人反例（HeavyRoverCheck/src/EdgeCaseTry.java）
 
 | 案例 | 預測 一般車 | 預測 重型車 | 實際 |
 |---|---|---|---|
@@ -237,7 +237,7 @@ DrillMissionTry（14 行全相符）：
 
 能編譯（子類別可以宣告自己的 private 方法）。鑽探後再 execute(1)，samples 是 3 + 2 = 5：execute 是 Rover 的方法，只會呼叫 Rover 自己的 private explore（得 2），不會走子類別的。
 
-### E2 ai-check 重現
+### E2 AI_Check_Override 重現
 
 ```
 鑽探: 成功 （預期 成功） 相符
@@ -283,7 +283,7 @@ static 方法不能被實例方法覆寫，也不依實際物件選版本。
 
 ### E4 最小修正
 
-在 `java-08/ai-check/HeavyRover.java`：刪除子類別的 private explore()，改成 `@Override protected int exploreYield() { return 3; }`；不重寫 execute、不改 drill、不改 Rover。重測同一個 HeavyRoverTry，15 行全相符。commit 順序：[AI] 原文 → [fix] 修正。
+在 `AI_Check_Override/src/HeavyRover.java`：刪除子類別的 private explore()，改成 `@Override protected int exploreYield() { return 3; }`；不重寫 execute、不改 drill、不改 Rover。重測同一個 HeavyRoverTry，15 行全相符。commit 順序：[AI] 原文 → [fix] 修正。
 
 ### E5 補強 Prompt
 
@@ -297,7 +297,7 @@ static 方法不能被實例方法覆寫，也不依實際物件選版本。
 
 ## F｜UML 與課末檢核
 
-F1：`diagrams/dispatch_practice.puml` 已補兩個 # exploreYield、HeavyRover 的 + execute 與覆寫註記，以 PlantUML 1.2024.7 產生 SVG（結束碼 0），見 java-08/DESIGN.md。
+F1：`HeavyRoverCheck/diagrams/dispatch_practice.puml` 已補兩個 # exploreYield、HeavyRover 的 + execute 與覆寫註記，以 PlantUML 1.2024.7 產生 SVG（結束碼 0），見 DESIGN.md。
 
 F2：
 1. 不會。Rover 參考只決定能呼叫哪些方法，物件仍是 HeavyRover，execute(1) 仍得 3 份。
@@ -325,6 +325,6 @@ F3：課後遷移選路線 A SurveyRover，探索產量 1，見 DESIGN.md 第 3 
 
 - [x] 正式 src 重新編譯；MemberDemo、MissionLog、HeavyRoverTry、CompareMissions、DrillMissionTry 符合規格
 - [x] README 寫入口、JDK、完成度；puml 與 SVG 同步
-- [x] ai-check 單獨編譯與重測
+- [x] AI_Check_Override 單獨編譯與重測
 - [x] commit → push：主線 `8a55251`、[AI] `ebe557a`、[fix] `b99e5a0`；clone 取回確認程式與 dispatch_practice.svg 都在，本人到 GitHub 確認 DESIGN.md 的圖顯示正常
-- [x] 新位置 clone，編譯 java-08/src，執行 CompareMissions（一般車 6/5/3、重型車 8/6/2 皆任務成功）；ai-check 15/15
+- [x] 新位置 clone，編譯 HeavyRoverCheck，執行 CompareMissions（一般車 6/5/3、重型車 8/6/2 皆任務成功）；AI_Check_Override 15/15

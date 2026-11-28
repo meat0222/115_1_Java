@@ -1,12 +1,12 @@
 # 第六週設計說明：用類別圖分配責任
 
-> 圖片由同目錄 `diagrams/*.puml` 產生；改圖先改 .puml 再重新產生 SVG。
-> 產圖指令（在 java-06 執行；本機 jar 為 PlantUML 1.2024.7，不提交進 repo）：
+> 圖片由各活動資料夾的 `diagrams/*.puml` 產生；改圖先改 .puml 再重新產生 SVG。
+> 產圖指令（在該活動資料夾執行，例如 MissionCheck；本機 jar 為 PlantUML 1.2024.7，不提交進 repo）：
 > `cmd /c "java -jar C:\Users\Meat\ClassTools\plantuml.jar -charset UTF-8 -tsvg -pipe < diagrams\practice.puml > diagrams\practice.svg"`
 
 ## 1｜B2 練習圖：MissionStep（部分成員）
 
-![practice](diagrams/practice.svg)
+![practice](MissionCheck/diagrams/practice.svg)
 
 補入 `+ getEnergy() : int`、`+ isSuccessful() : boolean`；兩者都是 public 實例方法、無參數。note 標明省略 getCommand、getResult。
 
@@ -23,7 +23,7 @@
 
 ## 3｜D3 任務關係圖（指定成員）
 
-![task](diagrams/task_template.svg)
+![task](MissionCheck/diagrams/task_template.svg)
 
 | 線 | 種類 | 多重性 | 程式證據 |
 |---|---|---|---|
@@ -37,7 +37,7 @@
 
 ## 4｜E1 SampleCase 初版
 
-![samplecase](diagrams/samplecase_initial.svg)
+![samplecase](SampleCaseDesign/diagrams/samplecase_initial.svg)
 
 | 需求句 | 初版對應 |
 |---|---|
@@ -71,7 +71,7 @@
 
 ## 7｜選做：社團器材借用責任圖（只畫圖，不寫 Java）
 
-![club_loan](diagrams/club_loan.svg)
+![club_loan](SampleCaseDesign/diagrams/club_loan.svg)
 
 | 類別 | 保存什麼 | 負責什麼 |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 ## 1｜F1 類別圖（dispatch_practice）
 
-![dispatch_practice](diagrams/dispatch_practice.svg)
+![dispatch_practice](HeavyRoverCheck/diagrams/dispatch_practice.svg)
 
 - Rover 新增 `# exploreYield() : int`（回 2），保留 `- explore() : String`。
 - HeavyRover 以 @Override 覆寫 `# exploreYield()`（回 3）與 `+ execute(command : int)`（指令 4 交給 drill，其他交回 super.execute）。

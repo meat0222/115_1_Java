@@ -2,7 +2,7 @@
 
 ## 1｜繼承圖（heavy_practice）
 
-![heavy_practice](diagrams/heavy_practice.svg)
+![heavy_practice](HeavyRoverCheck/diagrams/heavy_practice.svg)
 
 - `Rover <|-- HeavyRover`：空心三角形指向父類別 Rover。
 - Rover 補三個本週新增的 protected 方法（UML 用 `#`）：spendEnergy、addSamples、countAction。

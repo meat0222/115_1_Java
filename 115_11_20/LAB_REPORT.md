@@ -79,7 +79,7 @@ VipMember.java:21: error: points has private access in Member
 
 ### D1 is-a／has-a
 
-見 [java-07/DESIGN.md](java-07/DESIGN.md) 第 2 節。`Mission extends Rover` 會讓 `mission.execute(1)` 變成合法。
+見 [DESIGN.md](DESIGN.md) 第 2 節。`Mission extends Rover` 會讓 `mission.execute(1)` 變成合法。
 
 ### D2 TODO 1：spendEnergy 與重構
 
@@ -203,7 +203,7 @@ HeavyRoverTry 完整輸出（十五行全相符）：
 電量百分比=100.0
 ```
 
-繼承圖：`diagrams/heavy_practice.puml` 已補繼承線、三個 # 方法、HeavyRover 常數／欄位／建構子／兩個方法，以 PlantUML 1.2024.7 產生 SVG（結束碼 0），見 DESIGN.md 第 1 節。
+繼承圖：`HeavyRoverCheck/diagrams/heavy_practice.puml` 已補繼承線、三個 # 方法、HeavyRover 常數／欄位／建構子／兩個方法，以 PlantUML 1.2024.7 產生 SVG（結束碼 0），見 DESIGN.md 第 1 節。
 
 ## E｜模擬 AI 回覆追蹤（ai/HeavyRover.java，教師設計，非真實 AI）
 
@@ -211,7 +211,7 @@ HeavyRoverTry 完整輸出（十五行全相符）：
 
 能編譯（子類別宣告自己的 private 欄位是合法的）。第一次 drill() 之後 getEnergy() 仍讀到 20：getter 讀 Rover 那份，drill 改的是子類別那份。
 
-### E2 ai-check 實際執行（AI 原文）
+### E2 AI_Check_Inheritance 實際執行（AI 原文）
 
 ```
 鑽探: 成功 （預期 成功） 相符
@@ -243,7 +243,7 @@ HeavyRoverTry 完整輸出（十五行全相符）：
 
 ### E4 最小修正
 
-在 `java-07/ai-check/HeavyRover.java`：刪掉重複的 energy、samples 欄位與建構子中的設定；drill 改用 isStopped、spendEnergy、addSamples、countAction。只刪欄位、不改 drill 時會看到：
+在 `AI_Check_Inheritance/src/HeavyRover.java`：刪掉重複的 energy、samples 欄位與建構子中的設定；drill 改用 isStopped、spendEnergy、addSamples、countAction。只刪欄位、不改 drill 時會看到：
 
 ```
 HeavyRover.java:14: error: energy has private access in Rover
@@ -298,6 +298,6 @@ F3：選路線 A CargoRover：新增 cargo 狀態與 load 規則，見 DESIGN.md
 - [x] puml 與 SVG 同步
 - [x] [AI] 原文 `fdee402` 與 [fix] 修正 `8206989` 兩個 commit 可比較
 - [x] 已 push 到 origin/main；clone 取回確認程式與 heavy_practice.svg 都在，本人到 GitHub 確認 DESIGN.md 的圖顯示正常
-- [x] 另一位置 clone，編譯並跑 HeavyRoverTry 15/15、ai-check 15/15
+- [x] 另一位置 clone，編譯並跑 HeavyRoverTry 15/15、AI_Check_Inheritance 15/15
 
 不提交：out/、.class、jar、.idea/、*.iml、C 段錯誤副本。
