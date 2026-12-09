@@ -298,4 +298,4 @@ SampleSource fixed = new SampleSource() {
 - [x] README 寫入口、JDK、完成度；puml 與 SVG 同步
 - [x] commit → push：主線 `de24735`、[AI] `bc79156`、[fix] `bd4d5aa`、E 段 Gemini 紀錄 `ebdc692`；本人確認後 push 到 GitHub（至 `1cdeee2`）
 - [x] 新位置 clone（`1cdeee2`），重新編譯 AbstractRoverCheck、HomeWork、AI_Check_Interface：SampleReportDemo 印 `重型探測車 樣本數=6`、`樣本盒 樣本數=4`、`空盒 樣本數=0`；CompareMissions 6/5/3、8/6/2；HeavyRoverTry 15 行相符；SampleBatchDemo 5 行相符；AI_Check_Interface 6、4、0；兩張類別圖 puml／svg 都在
-- [ ] 到 GitHub 網頁核對原始碼、LAB_REPORT、AI_USAGE 與 DESIGN.md 類別圖顯示：待補（本人）
+- [x] 本人到 GitHub 網頁確認 DESIGN.md 的兩張類別圖顯示正常
