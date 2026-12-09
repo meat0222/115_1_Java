@@ -248,7 +248,7 @@ AI 自稱：「實作 SampleSource、HeavyRover、SampleTray 與 SampleReport.pr
 
 本人類別圖：`AbstractRoverCheck/diagrams/abstract_rover.puml`，PlantUML 1.2024.7 產生 SVG（結束碼 0），見 DESIGN.md。
 
-兩人交換答案：待補（課堂活動，需本人與同學進行）。
+兩人交換答案：沒有同學可以交換，以上 1–4 題由本人獨自作答，並對照程式（Mission.java、SampleReport.java）與類別圖自行核對。
 
 ## 課後作業：SampleBatch（HomeWork）
 
