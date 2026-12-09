@@ -174,7 +174,7 @@ HeavyRover 沒寫 getSamples()，但繼承了 Rover 的；Rover 實作了介面�
 
 ## E｜AI 回覆驗證（ai/SampleReport.java，教師模擬回覆，非真實 AI）
 
-### E1 補齊的 Prompt（本人已送出給真實 AI，回覆與驗證見 E5）
+### E1 補齊的 Prompt（本人已送出給 Gemini，回覆與驗證見 E5）
 
 ```
 請在 SampleReport 寫 public static void print(String label, SampleSource source)，同時處理探測車（Rover 的子類別）與樣本盒 SampleTray。
@@ -213,7 +213,7 @@ src\SampleReportDemo.java:17: error: incompatible types: SampleTray cannot be co
 
 commit 順序：[AI] 原文 → [fix] 修正。
 
-### E5 真實 AI 回覆驗證（E1 Prompt）
+### E5 真實 AI（Gemini）回覆驗證（E1 Prompt）
 
 AI 自稱：「實作 SampleSource、HeavyRover、SampleTray 與 SampleReport.print，驗收通過（6、4、0）」。實際回覆內容：
 
