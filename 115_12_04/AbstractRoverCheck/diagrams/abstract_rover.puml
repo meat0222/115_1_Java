@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Microsoft JhengHei
+skinparam defaultFontSize 18
+skinparam backgroundColor #FBFCFE
+hide circle
+hide empty members
+
+interface SampleSource <<interface>> {
+  + getSamples() : int
+}
+abstract class Rover <<abstract>> {
+  - energy : int
+  - samples : int
+  - actionCount : int
+  + getSamples() : int
+  + execute(command : int) : String
+  - explore() : String
+  # {abstract} exploreYield() : int
+}
+class StandardRover {
+  # exploreYield() : int
+}
+class HeavyRover {
+  - drillCount : int
+  # exploreYield() : int
+  + execute(command : int) : String
+  + drill() : String
+}
+class SampleTray {
+  - samples : int
+  + getSamples() : int
+}
+class SampleReport {
+  + {static} print(label : String, source : SampleSource) : void
+}
+class Mission {
+  - rover : Rover
+  + run(script : int[]) : void
+}
+
+SampleSource <|.. Rover
+SampleSource <|.. SampleTray
+Rover <|-- StandardRover
+Rover <|-- HeavyRover
+Mission --> "1" Rover : rover
+SampleReport ..> SampleSource : 參數型態
+
+note bottom of StandardRover
+@Override exploreYield() 回 2
+end note
+note bottom of SampleTray
+不是 Rover：沒有能源、不會探索
+只實作 SampleSource
+end note
+note right of Mission
+部分視角：省略 MissionStep、
+MissionLog、CompareMissions
+end note
+@enduml

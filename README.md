@@ -11,6 +11,7 @@
 | [115_11_13](115_11_13/) | 第六週：用類別圖分配責任：Rover、Mission、UML 關聯與相依 |
 | [115_11_20](115_11_20/) | 第七週：繼承與新增能力：HeavyRover、CargoRover |
 | [115_11_27](115_11_27/) | 第八週：覆寫與多型基礎：exploreYield、指令 4、SurveyRover |
+| [115_12_04](115_12_04/) | 第九週：抽象類別與介面：抽象 Rover、SampleSource 報表、SampleBatch |
 
 JDK 8 需先建立輸出資料夾 `out`，再編譯 `javac -encoding UTF-8 -d out src/*.java`。
 第六週起，每週依活動分成獨立資料夾（各自有 `src/`），進入該資料夾編譯執行。
@@ -71,3 +72,14 @@ java -cp out MissionLog
 | HomeWork | SurveyRoverTry |
 
 說明見 [README](115_11_27/README.md)、[DESIGN.md](115_11_27/DESIGN.md)；實作紀錄 [LAB_REPORT.md](115_11_27/LAB_REPORT.md)、AI 使用紀錄 [AI_USAGE.md](115_11_27/AI_USAGE.md)。
+
+## 第九週（115_12_04）
+
+| 資料夾 | 執行入口 |
+|---|---|
+| AbstractInterfaceExample | ParcelDemo、ScaleDemo、FixtureDemo |
+| AbstractRoverCheck | CompareMissions（一般車 6/5/3、重型車 8/6/2）、HeavyRoverTry、MissionLog、SampleReportDemo（6、4、0） |
+| AI_Check_Interface | SampleReportDemo |
+| HomeWork | SampleBatchDemo |
+
+說明見 [README](115_12_04/README.md)、[DESIGN.md](115_12_04/DESIGN.md)；實作紀錄 [LAB_REPORT.md](115_12_04/LAB_REPORT.md)、AI 使用紀錄 [AI_USAGE.md](115_12_04/AI_USAGE.md)。

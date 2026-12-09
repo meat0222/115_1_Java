@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Microsoft JhengHei
+skinparam defaultFontSize 18
+skinparam backgroundColor #FBFCFE
+hide circle
+hide empty members
+
+interface SampleSource <<interface>> {
+  + getSamples() : int
+}
+abstract class Rover <<abstract>>
+class SampleTray
+class SampleBatch {
+  - firstCount : int
+  - secondCount : int
+  + SampleBatch(firstCount : int, secondCount : int)
+  + getSamples() : int
+}
+class SampleReport {
+  + {static} print(label : String, source : SampleSource) : void
+}
+
+SampleSource <|.. Rover
+SampleSource <|.. SampleTray
+SampleSource <|.. SampleBatch
+SampleReport ..> SampleSource : 參數型態
+
+note bottom of SampleBatch
+新增：getSamples() 回 firstCount + secondCount
+SampleReport 不新增、不修改
+end note
+@enduml
