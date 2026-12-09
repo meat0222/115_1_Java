@@ -174,7 +174,7 @@ HeavyRover 沒寫 getSamples()，但繼承了 Rover 的；Rover 實作了介面�
 
 ## E｜AI 回覆驗證（ai/SampleReport.java，教師模擬回覆，非真實 AI）
 
-### E1 補齊的 Prompt（未送出給真實 AI，待補：本人若要實際送出，請把回覆記在 AI_USAGE.md）
+### E1 補齊的 Prompt（本人已送出給真實 AI，回覆與驗證見 E5）
 
 ```
 請在 SampleReport 寫 public static void print(String label, SampleSource source)，同時處理探測車（Rover 的子類別）與樣本盒 SampleTray。
@@ -212,6 +212,32 @@ src\SampleReportDemo.java:17: error: incompatible types: SampleTray cannot be co
 ```
 
 commit 順序：[AI] 原文 → [fix] 修正。
+
+### E5 真實 AI 回覆驗證（E1 Prompt）
+
+AI 自稱：「實作 SampleSource、HeavyRover、SampleTray 與 SampleReport.print，驗收通過（6、4、0）」。實際回覆內容：
+
+- SampleSource：`int getSamples();`，與本人版相同。
+- SampleReport.print(String, SampleSource)：簽名正確，但多了 `source == null ? 0` 和 `Math.max(0, ...)`。
+- 重寫了 Rover 與 HeavyRover：Rover 只剩 `protected int samples`、`Rover(int)` 和抽象 `collect(int)`；HeavyRover 改成 `HeavyRover(double maxCapacity, int initialSamples)`。
+- SampleTray 建構子用 `Math.max(0, samples)` 把負數改成 0。
+
+預測：整份採用會和既有 Mission、CompareMissions、HeavyRoverTry 衝突（沒有 energy、execute、exploreYield）；只採用 SampleReport 能通過 6、4、0，但 null 會被印成 0。
+
+驗證（暫存副本，與正式 src 分開）：
+
+| 採用範圍 | 實際結果 |
+|---|---|
+| 整份覆蓋專案 | 編譯失敗，共 25 個錯誤，第一個是 `CompareMissions.java:30: error: cannot find symbol ... method getEnergy()`。也沒有 `Mission.run`，{1,1,2} 根本跑不起來，「驗收通過」不成立 |
+| 只換 SampleReport | `重型探測車 樣本數=6`、`樣本盒 樣本數=4`、`空盒 樣本數=0` |
+| 只換 SampleReport，傳入 null | `忘了建立的來源 樣本數=0`，和空盒一樣印 0；本人版會丟 NullPointerException，立刻看出來源沒建立 |
+
+採納判斷：
+- 採納：介面 `int getSamples()` 與 print 的參數型態 SampleSource，和本人版一致。
+- 拒絕：重寫 Rover、HeavyRover。Prompt 沒有要求改它們，改了會失去能源、指令和探索流程，破壞第八週的行為。
+- 拒絕：null 印 0 與 Math.max(0, ...)。把錯誤的來源偽裝成「0 份」，和真正的空盒分不出來；非負是介面契約，應由來源保證，報表不應偷偷修正。
+
+最終：保留本人原碼不改，理由如上；正式 src 重跑仍為 6、4、0。Prompt 的不足：沒寫「Rover、HeavyRover、SampleTray 已存在，只能改 SampleReport」，AI 才會自己重寫整套類別。
 
 ## F｜看圖核對責任
 
